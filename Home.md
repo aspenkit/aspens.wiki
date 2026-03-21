@@ -4,6 +4,7 @@ Aspens generates and maintains skill files for Claude Code. It scans your repo, 
 
 ## Pages
 
+- [Common Recipes](Common-Recipes) — useful commands for common tasks
 - [How Aspens Works](How-Aspens-Works) — the three-layer pipeline explained
 - [What is a Skill?](What-is-a-Skill) — skill structure, good vs bad examples
 - [Architecture](Architecture) — project structure, data flow, internals
