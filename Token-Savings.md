@@ -48,4 +48,4 @@ Without aspens, every session starts from scratch. With aspens, Claude already h
 
 The savings only work if skills are accurate. Stale skills are worse than no skills — they point Claude at wrong files and outdated patterns.
 
-`aspens doc sync` runs after every commit (via git hook), reads the diff, and updates affected skills. The cost of one sync (~0.02-0.30 per commit depending on model) is trivially small compared to the tokens wasted when Claude operates without context.
+`aspens doc sync` runs after every commit (via git hook), reads the diff, and updates affected skills automatically.
