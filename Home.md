@@ -12,6 +12,7 @@ Aspens generates and maintains skill files for Claude Code. It scans your repo, 
 - [Token Savings](Token-Savings) — how aspens reduces token burn
 - [Origin Story](Origin-Story) — from CLAUDE.md frustration to aspens
 - [Roadmap](Roadmap) — what's done, what's next
+- [Release Process](Release-Process) — how to publish a new version
 
 ## Links
 
