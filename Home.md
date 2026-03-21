@@ -1,8 +1,6 @@
 # aspens documentation
 
-**Stop correcting Claude. Start shipping.**
-
-Aspens scans your repo, discovers what matters, and generates context that stays updated on every commit.
+Aspens generates and maintains skill files for Claude Code. It scans your repo, builds an import graph, runs parallel Claude agents to understand the architecture, and writes `.claude/skills/` files that stay updated on every commit.
 
 ## Pages
 

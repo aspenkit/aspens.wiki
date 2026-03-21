@@ -101,4 +101,4 @@ Every commit triggers a sync. The hook runs in the background — your commit go
 | Single Claude call with raw files | Claude gets noise. Random file samples. No understanding of what matters. |
 | Pure deterministic analysis | Extracts structure but can't understand semantics. Knows "file exports processOrder()" but not "this is the critical order fulfillment pipeline." |
 | Pure agentic exploration | Slow, expensive. Claude spends half its tool calls on exploration the graph answers instantly. |
-| **Graph → Discover → Generate** | Graph handles structural questions instantly. Claude focuses on semantic questions. Best of both worlds. |
+| **Graph → Discover → Generate** | Graph handles structural questions instantly. Claude focuses on semantic questions. Graph handles structural questions, Claude handles semantic ones. |

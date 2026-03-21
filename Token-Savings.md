@@ -42,7 +42,7 @@ With aspens:
 - 2-3 targeted Read calls (graph ranking tells Claude what to read first)
 - 0 rewrites (anti-patterns section prevents common mistakes)
 
-The token savings compound across sessions. Every session without aspens starts from zero. Every session with aspens starts informed.
+Without aspens, every session starts from scratch. With aspens, Claude already has the context from previous sessions.
 
 ## Doc Sync Keeps It Current
 
