@@ -60,10 +60,10 @@ When a commit diff exceeds 80k characters, `doc sync` shows an interactive picke
 ```bash
 aspens doc sync . --commits 1
 # → "Large diff (89k chars) — select which files Claude should analyze:"
-# ◉ tracker/viral_intel.py   skill-relevant
-# ◉ drafter/posts.py         skill-relevant
-# ○ VIRAL_PLAN.md
-# ○ AGENT_AUDIT.md
+# ◉ src/billing/invoice.py     skill-relevant
+# ◉ src/billing/payment.py     skill-relevant
+# ○ docs/architecture.md
+# ○ docs/migration-plan.md
 ```
 
 The picker only appears in an interactive terminal. The background post-commit hook auto-prioritizes skill-relevant files without prompting.
