@@ -53,6 +53,32 @@ aspens doc sync .                      # last commit only
 aspens doc sync . --commits 5          # last 5 commits
 ```
 
+## Handle large commits (interactive file picker)
+
+When a commit diff exceeds 80k characters, `doc sync` shows an interactive picker so you can choose which files Claude analyzes. Skill-relevant files are pre-selected — deselect large planning docs or data files to save time and tokens:
+
+```bash
+aspens doc sync . --commits 1
+# → "Large diff (89k chars) — select which files Claude should analyze:"
+# ◉ tracker/viral_intel.py   skill-relevant
+# ◉ drafter/posts.py         skill-relevant
+# ○ VIRAL_PLAN.md
+# ○ AGENT_AUDIT.md
+```
+
+The picker only appears in an interactive terminal. The background post-commit hook auto-prioritizes skill-relevant files without prompting.
+
+## Set a persistent timeout (slow connections)
+
+If Claude times out on large syncs, set `ASPENS_TIMEOUT` in your shell profile instead of passing `--timeout` every time:
+
+```bash
+# ~/.zshrc or ~/.bashrc
+export ASPENS_TIMEOUT=900   # 15 minutes
+```
+
+Applies to `doc sync`, `doc init`, and `customize`. The `--timeout` flag still overrides it per run.
+
 ## Auto-update on every commit
 
 ```bash
