@@ -1,5 +1,41 @@
 # Roadmap
 
+## Completed (v0.4.0)
+
+### Doc Sync Hardening
+- `doc sync --refresh` — review all skills against current codebase (no git diff)
+- Interactive file picker for large diffs (>80k chars)
+- Diff prioritization — skill-relevant files get 60k of the 80k char budget
+- Git hook hardening — 5-min cooldown, skip aspens-only commits, log rotation
+- `skill-rules.json` regenerated on every sync write
+- Module split — `doc-sync.js` into `git-helpers.js`, `diff-helpers.js`, `git-hook.js`
+
+### Custom Skills
+- `aspens add skill <name>` — scaffold blank skills
+- `aspens add skill <name> --from <file>` — generate skills from reference docs
+- `aspens add skill --list` — list existing skills
+
+### Security & Quality
+- All git commands use `execFileSync` (no shell interpolation)
+- `fileMatchesActivation()` shared helper with input guards
+- 35 new tests (162 → 197)
+- `CliError` cause chain for better debugging
+
+## Completed (v0.3.0)
+
+### Import Graph Persistence
+- `aspens doc graph` — standalone command to build and persist the import graph
+- `.claude/graph.json`, `.claude/graph-index.json`, `.claude/code-map.md` persisted across sessions
+- Graph context hook — injects navigation context into Claude prompts
+- Graph-aware doc sync — uses import graph for better skill change detection
+- Graph artifacts auto-gitignored to prevent sync loops
+
+### Skill Auto-Activation (v0.2.2)
+- `skill-rules.json` generation from skill file patterns
+- Shell + Node.js hooks for auto-triggering skills
+- Session-sticky skills via `PostToolUse` tracking
+- `--hooks-only` flag for updating hooks without regenerating skills
+
 ## Completed (v0.2.0)
 
 ### Step 1: Import Graph

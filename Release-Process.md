@@ -95,7 +95,21 @@ npm publish
 
 ```bash
 npm view aspens
-npx aspens@0.2.1 --help
+npx aspens@latest --help
+```
+
+## 9. Update docs
+
+Check these for anything affected by the release:
+
+- **README.md** — commands table, options tables, examples
+- **Wiki pages** — Architecture, Common Recipes, Roadmap, How Aspens Works
+- **CLAUDE.md** — quick reference, architecture section
+
+```bash
+cd /tmp && git clone https://github.com/aspenkit/aspens.wiki.git
+# edit pages...
+cd /tmp/aspens.wiki && git add -A && git commit -m "docs: update wiki for vX.Y.Z" && git push
 ```
 
 ## CodeRabbit commands

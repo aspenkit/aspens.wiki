@@ -81,10 +81,13 @@ aspens doc init .
 After the initial generation, skills need to stay current. `aspens doc sync` handles this:
 
 1. Reads the git diff (last N commits)
-2. Maps changed files to affected domains (using the import graph)
-3. Sends the diff + affected skills to Claude
-4. Claude updates only the skills that need changes
-5. Writes the updated files
+2. Rebuilds the import graph (keeps `.claude/graph.json` fresh)
+3. Maps changed files to affected domains (using activation matching + graph)
+4. Prioritizes the diff — skill-relevant files get 60k of the 80k char budget
+5. For large diffs (>80k chars), offers an interactive file picker
+6. Sends the diff + affected skills to Claude
+7. Claude updates only the skills that need changes
+8. Writes the updated files + regenerates `skill-rules.json`
 
 Install as a git hook for zero-maintenance:
 
@@ -92,7 +95,17 @@ Install as a git hook for zero-maintenance:
 aspens doc sync --install-hook
 ```
 
-Every commit triggers a sync. The hook runs in the background — your commit goes through immediately.
+Every commit triggers a sync. The hook runs in the background — your commit goes through immediately. It includes a 5-minute cooldown, skips aspens-only commits, and rotates its logs.
+
+### Refresh Mode
+
+For periodic full reviews (not tied to a git diff):
+
+```bash
+aspens doc sync --refresh
+```
+
+This reviews every skill against the current codebase state — base skill first, then domain skills in parallel batches, then CLAUDE.md. Useful after large refactors or when skills have drifted.
 
 ## Why This Architecture
 

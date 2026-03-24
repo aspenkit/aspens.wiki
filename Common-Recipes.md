@@ -1,5 +1,24 @@
 # Common Recipes
 
+## Refresh all skills (no git diff needed)
+
+Review every skill against the current codebase. Useful after large refactors or when skills have drifted:
+
+```bash
+aspens doc sync . --refresh
+aspens doc sync . --refresh --dry-run  # preview first
+```
+
+## Create a custom skill
+
+Scaffold a skill for team conventions, workflows, or processes:
+
+```bash
+aspens add skill ui-conventions          # blank scaffold — edit manually
+aspens add skill release --from dev/release.md  # generate from a reference doc
+aspens add skill --list                  # show existing skills
+```
+
 ## Regenerate just CLAUDE.md + base skill
 
 If CLAUDE.md didn't generate or you want to refresh the base context:

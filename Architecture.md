@@ -9,15 +9,23 @@ aspens/
     commands/
       scan.js             # aspens scan — tech stack + graph display
       doc-init.js         # aspens doc init — 3-layer pipeline
-      doc-sync.js         # aspens doc sync — diff-based skill updates
-      add.js              # aspens add — individual components
+      doc-sync.js         # aspens doc sync — orchestration + refresh mode
+      doc-graph.js        # aspens doc graph — standalone graph rebuild
+      add.js              # aspens add — templates + custom skills
       customize.js        # aspens customize — inject project context into agents
     lib/
       scanner.js          # Layer 1 — deterministic repo scanner (languages, frameworks, domains, health)
       graph-builder.js    # Layer 1 — import graph construction, file metrics, clustering
+      graph-persistence.js # Graph serialization, subgraph extraction, code-map, graph-index
       context-builder.js  # Assembles repo context for Claude prompts
       runner.js           # Claude CLI wrapper (claude -p), stream parsing, output extraction
-      skill-writer.js     # Writes skill files to disk
+      skill-writer.js     # Writes skill files, generates skill-rules.json, merges settings
+      skill-reader.js     # Parses skill files, frontmatter, activation patterns, matching
+      git-helpers.js      # Git repo detection, diff, log, changed files (execFileSync)
+      diff-helpers.js     # Diff prioritization, truncation, file selection
+      git-hook.js         # Post-commit hook install/remove
+      timeout.js          # Timeout resolution (flag > env var > fallback)
+      errors.js           # CliError class
     prompts/
       discover-domains.md      # Layer 2 — domain discovery agent prompt
       discover-architecture.md # Layer 2 — architecture analysis agent prompt
