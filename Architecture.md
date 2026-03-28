@@ -36,7 +36,7 @@ aspens/
       customize-agents.md      # Agent customization prompt
       partials/                # Shared format specs (skill-format.md, examples.md)
     templates/
-      agents/             # 9 bundled AI agents (code-reviewer, refactor-master, etc.)
+      agents/             # 11 bundled AI agents (plan, execute, code-reviewer, etc.)
       commands/            # Slash commands (dev-docs, dev-docs-update)
       hooks/               # Git hooks (skill-activation, post-tool-use-tracker)
   tests/                   # Vitest test files

@@ -129,7 +129,28 @@ aspens scan . --json    # machine-readable
 
 ```bash
 aspens add agent --list          # browse available agents
-aspens add agent all             # add all 9 agents
+aspens add agent all             # add all 11 agents
 aspens add agent code-reviewer   # add a specific one
 aspens customize agents          # inject your project context into them
 ```
+
+## Use the plan + execute agents for complex tasks
+
+For structured task breakdown and iterative execution:
+
+```bash
+aspens add agent plan      # strategic planning with phased breakdown
+aspens add agent execute   # iterative execution with verification
+```
+
+The `plan` agent creates actionable plans with phased tasks and acceptance criteria. The `execute` agent carries out the plan iteratively, verifying each phase before proceeding. Works well for large refactors, migrations, or multi-step features.
+
+## Remove graph artifacts from a repo
+
+If you no longer want the import graph cache:
+
+```bash
+aspens doc graph --remove
+```
+
+Removes `graph.json`, `graph-index.json`, and `code-map.md` from `.claude/`.

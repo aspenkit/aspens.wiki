@@ -1,5 +1,26 @@
 # Roadmap
 
+## Completed (v0.5.0)
+
+### Token Optimizer
+- Reduced prompt token usage across all skill and agent templates while preserving semantic content
+- Streamlined discovery, generation, sync, and customization prompts
+- Compressed skill-format and examples partials
+
+### Plan + Execute Agent Pair
+- `plan` agent — structured task planning with phased breakdown and acceptance criteria
+- `execute` agent — iterative execution with verification per phase
+- Install via `aspens add agent plan` / `aspens add agent execute`
+
+### Graph Removal
+- `aspens doc graph --remove` — cleanly remove graph artifacts from a repo
+
+### Dev Docs Commands Refresh
+- Updated `dev-docs` and `dev-docs-update` command templates
+
+### Security
+- picomatch bump to 4.0.4 (method injection + ReDoS fix)
+
 ## Completed (v0.4.0)
 
 ### Doc Sync Hardening
