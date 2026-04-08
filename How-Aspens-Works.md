@@ -20,11 +20,11 @@ Skills are concise markdown files (~35 lines) that live in `.claude/skills/` and
 CLAUDE.md               ← orientation hub (always loaded)
 ```
 
-Claude Code discovers these natively — no configuration needed. The `.claude/` directory is a standard Claude Code feature.
+Claude Code discovers these natively — no configuration needed. For Codex, aspens writes equivalent target-specific artifacts under `.agents/skills/` plus `AGENTS.md`.
 
 ## The Three Layers
 
-Aspens generates skills through a three-layer pipeline:
+Aspens generates docs through a three-layer pipeline:
 
 ### Layer 1: Graph Builder (deterministic, <10 seconds, zero LLM cost)
 
@@ -39,16 +39,16 @@ The scanner analyzes your repo without calling any AI:
 
 The output is a structured "repo graph" — Claude's map of the codebase.
 
-### Layer 2: Agentic Discovery (2 parallel Claude agents, 1-3 minutes)
+### Layer 2: Agentic Discovery (2 parallel LLM calls, 1-3 minutes)
 
-Two Claude instances explore the codebase simultaneously, guided by the graph:
+Two guided model runs explore the codebase simultaneously, guided by the graph:
 
 - **Agent 1 (Domain Discovery)** — finds the real feature domains. Not directory names — actual product features. Looks inside large directories, reads hub files, follows import patterns.
 - **Agent 2 (Architecture Analysis)** — reads the top hub files, maps the request/data flow, identifies patterns (error handling, config, state management), discovers critical rules and anti-patterns.
 
 Both agents receive the import graph, hub file rankings, and Read/Glob/Grep tools. Their findings are merged into structured output — NOT skill files yet. Understanding first, writing second.
 
-### Layer 3: Skill Generation (up to 3 parallel Claude agents, 1-2 minutes)
+### Layer 3: Skill Generation (up to 3 parallel generation calls, 1-2 minutes)
 
 Using the graph data + discovery findings:
 
@@ -66,14 +66,14 @@ aspens doc init .
     Rank files by importance, detect domain clusters
     Analyze git churn, find hotspots
 
-  Step 2: Discovery           (~1-2 minutes, 2 parallel Claude calls)
+  Step 2: Discovery           (~1-2 minutes, 2 parallel model calls)
     Agent 1: "This repo has 12 feature domains: auth, courses, billing..."
     Agent 2: "Layered Next.js App Router, FastAPI backend, Stripe webhooks..."
 
-  Step 3: Generation          (~2-3 minutes, batches of 3 parallel Claude calls)
+  Step 3: Generation          (~2-3 minutes, batches of 3 parallel generation calls)
     Base skill → auth, courses, billing (parallel) → profile, settings, onboarding (parallel) → CLAUDE.md
 
-  Result: 10 skill files + CLAUDE.md written to .claude/
+  Result: target-specific skills + orientation docs written to .claude/ and/or .agents/
 ```
 
 ## How Doc Sync Works
@@ -85,9 +85,9 @@ After the initial generation, skills need to stay current. `aspens doc sync` han
 3. Maps changed files to affected domains (using activation matching + graph)
 4. Prioritizes the diff — skill-relevant files get 60k of the 80k char budget
 5. For large diffs (>80k chars), offers an interactive file picker
-6. Sends the diff + affected skills to Claude
-7. Claude updates only the skills that need changes
-8. Writes the updated files + regenerates `skill-rules.json`
+6. Sends the diff + affected skills to the selected backend
+7. The backend updates only the files that need changes
+8. Writes the updated files + regenerates `skill-rules.json` where applicable
 
 Install as a git hook for zero-maintenance:
 
@@ -111,7 +111,7 @@ This reviews every skill against the current codebase state — base skill first
 
 | Approach | Problem |
 |----------|---------|
-| Single Claude call with raw files | Claude gets noise. Random file samples. No understanding of what matters. |
+| Single LLM call with raw files | Too much noise. Random file samples. No understanding of what matters. |
 | Pure deterministic analysis | Extracts structure but can't understand semantics. Knows "file exports processOrder()" but not "this is the critical order fulfillment pipeline." |
-| Pure agentic exploration | Slow, expensive. Claude spends half its tool calls on exploration the graph answers instantly. |
-| **Graph → Discover → Generate** | Graph handles structural questions instantly. Claude focuses on semantic questions. Graph handles structural questions, Claude handles semantic ones. |
+| Pure agentic exploration | Slow and expensive. The model spends half its effort on exploration the graph can answer instantly. |
+| **Graph → Discover → Generate** | Graph handles structural questions instantly. The model focuses on semantic questions and target-specific output. |

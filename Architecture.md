@@ -17,8 +17,8 @@ aspens/
       scanner.js          # Layer 1 — deterministic repo scanner (languages, frameworks, domains, health)
       graph-builder.js    # Layer 1 — import graph construction, file metrics, clustering
       graph-persistence.js # Graph serialization, subgraph extraction, code-map, graph-index
-      context-builder.js  # Assembles repo context for Claude prompts
-      runner.js           # Claude CLI wrapper (claude -p), stream parsing, output extraction
+      context-builder.js  # Assembles repo context for generation prompts
+      runner.js           # Claude/Codex CLI wrappers, stream parsing, output extraction
       skill-writer.js     # Writes skill files, generates skill-rules.json, merges settings
       skill-reader.js     # Parses skill files, frontmatter, activation patterns, matching
       git-helpers.js      # Git repo detection, diff, log, changed files (execFileSync)
@@ -31,7 +31,7 @@ aspens/
       discover-architecture.md # Layer 2 — architecture analysis agent prompt
       doc-init.md              # Layer 3 — skill generation prompt
       doc-init-domain.md       # Layer 3 — per-domain skill generation
-      doc-init-claudemd.md     # Layer 3 — CLAUDE.md generation
+      doc-init-claudemd.md     # Layer 3 — orientation doc generation
       doc-sync.md              # Doc sync prompt
       customize-agents.md      # Agent customization prompt
       partials/                # Shared format specs (skill-format.md, examples.md)
@@ -65,7 +65,7 @@ writeSkillFiles()   → .claude/skills/**/*.md + CLAUDE.md
 | `@clack/prompts` | Interactive terminal prompts | ~30KB |
 | `picocolors` | Terminal color output | ~3KB |
 
-Runtime dependency on `claude` CLI (Claude Code) for all LLM operations.
+Runtime dependency on either `claude` CLI or `codex` CLI for LLM operations, depending on the selected backend.
 
 ## Import Graph Builder
 
@@ -110,7 +110,7 @@ const [domainsResult, archResult] = await Promise.all([
 ]);
 ```
 
-Both agents receive the same graph context. Domain agent is faster (focused task). Architecture agent is deeper (reads hub files). Results are merged.
+Both discovery runs receive the same graph context. Domain discovery is faster (focused task). Architecture analysis is deeper (reads hub files). Results are merged.
 
 ### Layer 3 — Skill Generation (batches of 3)
 
@@ -122,17 +122,18 @@ for (let i = 0; i < domains.length; i += PARALLEL_LIMIT) {
 }
 ```
 
-Base skill is always sequential (generated first, feeds into domain prompts). CLAUDE.md is always last (needs all skills).
+Base skill is always sequential (generated first, feeds into domain prompts). The target orientation doc (`CLAUDE.md` or `AGENTS.md`) is always last.
 
 ## Runner Architecture
 
-`runner.js` wraps the `claude` CLI:
+`runner.js` wraps the selected backend CLI:
 
 ```
 claude -p "prompt" --allowedTools Read,Glob,Grep --output-format stream-json
+codex exec --json --sandbox read-only --ask-for-approval never --ephemeral
 ```
 
-- Streams JSON output for real-time token tracking
+- Streams/parses structured output for token usage and content extraction
 - Auto-scales timeout based on repo size (small: 120s, medium: 300s, large: 600s, very-large: 900s)
-- Parses `<file path="...">content</file>` tags from Claude's output
-- Enforces path safety: only allows writes to `.claude/` and `CLAUDE.md`
+- Normalizes backend output into a shared `{ text, usage }` interface
+- Enforces target-aware path safety for `.claude/`, `.agents/skills/`, `.codex/`, `CLAUDE.md`, and `AGENTS.md`

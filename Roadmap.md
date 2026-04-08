@@ -1,5 +1,26 @@
 # Roadmap
 
+## Completed (v0.6.0)
+
+### Codex Support Hardening
+- Shared backend routing now goes through a single `runLLM` path across commands
+- Codex execution runs in read-only sandbox mode with approval disabled instead of `--full-auto`
+- Multi-target publishing forwards graph data into target transforms so Codex architecture output is emitted when graph artifacts exist
+
+### Config and Path Safety
+- `.aspens.json` parsing validates schema before use and falls back to inference for malformed configs
+- Recovered multi-target configs are rewritten safely
+- Target path allowlisting is stricter for transformed writes and parsed output
+
+### Sync and Skill Quality
+- `doc sync` now errors on non-empty unparseable model output instead of reporting a false success
+- Single-file fallback wrapping is limited to true single-file prompts
+- Reusable-domain loading falls back to skill rules and key-file extraction when Codex-transformed skills omit activation sections
+
+### Security and Tests
+- Vitest upgraded to `4.1.3`, pulling in Vite `8.0.7` to clear the current advisory set
+- Added config validation coverage for invalid but parseable `.aspens.json` files
+
 ## Completed (v0.5.0)
 
 ### Token Optimizer

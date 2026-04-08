@@ -9,6 +9,8 @@ aspens doc sync . --refresh
 aspens doc sync . --refresh --dry-run  # preview first
 ```
 
+Existing repos should run this once after upgrading to `0.6.0` so generated docs pick up the latest target and path-handling fixes.
+
 ## Create a custom skill
 
 Scaffold a skill for team conventions, workflows, or processes:
@@ -27,12 +29,24 @@ If CLAUDE.md didn't generate or you want to refresh the base context:
 aspens doc init . --strategy rewrite --mode base-only
 ```
 
+For Codex-targeted repos:
+
+```bash
+aspens doc init . --strategy rewrite --mode base-only --target codex
+```
+
 ## Generate skills for a large repo
 
 Use chunked mode to avoid timeouts — generates one domain at a time:
 
 ```bash
 aspens doc init . --mode chunked --timeout 600
+```
+
+Generate for all supported targets in one pass:
+
+```bash
+aspens doc init . --mode chunked --target all
 ```
 
 ## Generate skills for specific domains only
@@ -64,6 +78,15 @@ aspens doc init . --model haiku        # cheaper, faster
 aspens doc init . --model sonnet       # balanced
 aspens doc init . --model opus         # highest quality
 ```
+
+## Generate Codex-native docs
+
+```bash
+aspens doc init . --target codex
+aspens doc sync . --target codex
+```
+
+This writes Codex-oriented output such as `.agents/skills/` and `AGENTS.md` instead of only Claude-native files.
 
 ## Update skills after recent commits
 

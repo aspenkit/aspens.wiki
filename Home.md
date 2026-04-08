@@ -1,6 +1,6 @@
 # aspens documentation
 
-Aspens generates and maintains skill files for Claude Code. It scans your repo, builds an import graph, runs parallel Claude agents to understand the architecture, and writes `.claude/skills/` files that stay updated on every commit.
+Aspens generates and maintains AI-ready repo docs for Claude Code and Codex CLI. It scans your repo, builds an import graph, runs guided LLM discovery to understand the architecture, and writes target-specific docs and skills that stay current as the codebase changes.
 
 ## Pages
 

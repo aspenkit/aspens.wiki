@@ -9,6 +9,12 @@ cd aspens
 npm test
 ```
 
+Run a dry-run package build before publishing:
+
+```bash
+npm pack --dry-run
+```
+
 ## 2. Run CodeRabbit review
 
 ```bash
@@ -54,11 +60,12 @@ gh pr create --base main --title "v0.2.1: description" --body "## Summary
 "
 ```
 
-## 6. After PR merges — tag and release
+## 6. After PR merges — publish, tag, and release
 
 ```bash
 git checkout main
 git pull
+npm publish
 git tag v0.2.1
 git push origin v0.2.1
 ```
@@ -98,6 +105,12 @@ npm view aspens
 npx aspens@latest --help
 ```
 
+For releases that change generated docs or target handling, also verify:
+
+```bash
+npx aspens@latest --version
+```
+
 ## 9. Update docs
 
 Check these for anything affected by the release:
@@ -110,6 +123,20 @@ Check these for anything affected by the release:
 cd /tmp && git clone https://github.com/aspenkit/aspens.wiki.git
 # edit pages...
 cd /tmp/aspens.wiki && git add -A && git commit -m "docs: update wiki for vX.Y.Z" && git push
+```
+
+## 10. Post an announcement
+
+Use GitHub Discussions in the Announcements category. Cover:
+
+- what changed
+- why it matters
+- what existing users need to run after upgrading
+
+Example:
+
+```bash
+gh api graphql -f query='mutation { createDiscussion(input: { repositoryId: "R_kgDORasXgA", categoryId: "DIC_kwDORasXgM4C45Q8", title: "aspens v0.6.0", body: "Highlights...\n\nUpgrade: run `aspens doc sync --refresh` in existing repos." }) { discussion { url } } }'
 ```
 
 ## CodeRabbit commands
@@ -131,7 +158,7 @@ In PR comments on GitHub:
 ```bash
 # Full release flow (after PR merges)
 git checkout main && git pull
+npm publish
 git tag v0.2.1 && git push origin v0.2.1
 gh release create v0.2.1 --title "v0.2.1" --generate-notes
-npm publish
 ```
