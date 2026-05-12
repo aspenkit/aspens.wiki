@@ -2,6 +2,8 @@
 
 Step-by-step process for publishing a new version of aspens.
 
+> **Important**: everything required for the release must land in a PR **before** merge. Do not merge first and then patch release metadata on `main`. Version bumps, `CHANGELOG.md`, `package.json` metadata, lockfile updates, README/doc updates, and release-blocking fixes must all be in the release PR. Publish and tag only after that PR has merged and `main` matches what you intend to ship.
+
 ## 1. Make sure tests pass
 
 ```bash
@@ -14,6 +16,8 @@ Run a dry-run package build before publishing:
 ```bash
 npm pack --dry-run
 ```
+
+Check that `src/`, `bin/`, `package.json`, `README.md` are included and no secrets/junk sneak in.
 
 ## 2. Run CodeRabbit review
 
@@ -65,26 +69,9 @@ gh pr create --base main --title "v0.2.1: description" --body "## Summary
 ```bash
 git checkout main
 git pull
-npm publish
-git tag v0.2.1
-git push origin v0.2.1
 ```
 
-Create GitHub release:
-
-```bash
-gh release create v0.2.1 --title "v0.2.1" --generate-notes
-```
-
-Or with custom notes:
-
-```bash
-gh release create v0.2.1 --title "v0.2.1" --notes "- Fixed CLAUDE.md retry logic
-- Added vendored code exclusion
-- Subdirectory tsconfig resolution"
-```
-
-## 7. Publish to npm
+### Publish to npm
 
 ```bash
 npm publish
@@ -98,25 +85,42 @@ npm whoami    # verify
 npm publish
 ```
 
-## 8. Verify
+### Deprecate the previous version (if breaking or important fix)
+
+```bash
+npm deprecate aspens@<old-version> "Upgrade to <new-version> — <reason>. Run: npx aspens doc init --hooks-only after updating."
+```
+
+### Tag and create the GitHub release
+
+```bash
+git tag v0.2.1
+git push origin v0.2.1
+gh release create v0.2.1 --title "v0.2.1 — <title>" --notes-file /dev/stdin
+```
+
+Release notes should cover: what's new, what's fixed, and upgrade steps for existing users.
+
+## 7. Verify
 
 ```bash
 npm view aspens
+npx aspens@latest --version    # confirm the new version installs and runs
 npx aspens@latest --help
 ```
 
-For releases that change generated docs or target handling, also verify:
-
-```bash
-npx aspens@latest --version
-```
-
-## 9. Update docs
+## 8. Update docs
 
 Check these for anything affected by the release:
 
 - **README.md** — commands table, options tables, examples
-- **Wiki pages** — Architecture, Common Recipes, Roadmap, How Aspens Works
+- **Wiki pages** — clone `aspenkit/aspens.wiki.git`, update affected pages, push:
+  - `Architecture.md` — project structure, data flow, new modules
+  - `How-Aspens-Works.md` — pipeline description, doc sync, new command flows
+  - `Common-Recipes.md` — new command recipes, new flags/options
+  - `Roadmap.md` — move shipped items to completed
+  - `Release-Process.md` — keep in sync with `dev/release.md` in the source repo
+  - **New features need new or updated wiki pages.** If the release adds a command, flag, agent, or workflow, ensure there's a page (or section) covering it.
 - **CLAUDE.md** — quick reference, architecture section
 
 ```bash
@@ -125,7 +129,7 @@ cd /tmp && git clone https://github.com/aspenkit/aspens.wiki.git
 cd /tmp/aspens.wiki && git add -A && git commit -m "docs: update wiki for vX.Y.Z" && git push
 ```
 
-## 10. Post an announcement
+## 9. Post an announcement
 
 Use GitHub Discussions in the Announcements category. Cover:
 
@@ -136,7 +140,7 @@ Use GitHub Discussions in the Announcements category. Cover:
 Example:
 
 ```bash
-gh api graphql -f query='mutation { createDiscussion(input: { repositoryId: "R_kgDORasXgA", categoryId: "DIC_kwDORasXgM4C45Q8", title: "aspens v0.6.0", body: "Highlights...\n\nUpgrade: run `aspens doc sync --refresh` in existing repos." }) { discussion { url } } }'
+gh api graphql -f query='mutation { createDiscussion(input: { repositoryId: "R_kgDORasXgA", categoryId: "DIC_kwDORasXgM4C45Q8", title: "aspens v0.8.0", body: "Highlights...\n\nUpgrade: run `aspens doc sync --refresh` in existing repos." }) { discussion { url } } }'
 ```
 
 ## CodeRabbit commands
@@ -152,6 +156,24 @@ In PR comments on GitHub:
 - `@coderabbitai review` — request a re-review
 - `@coderabbitai resolve` — mark a suggestion as resolved
 - `@coderabbitai summary` — regenerate the summary
+
+## Checklist
+
+- [ ] `npm test` passes
+- [ ] Version bumped in `package.json`
+- [ ] `package.json` fields reviewed (description, keywords, postinstall)
+- [ ] `CHANGELOG.md` updated
+- [ ] `npm install` run (lock file synced)
+- [ ] Committed + pushed to main
+- [ ] `npm pack --dry-run` looks clean
+- [ ] `npm publish` done
+- [ ] Old version deprecated (if needed)
+- [ ] Git tag created + pushed
+- [ ] GitHub release created with notes
+- [ ] GitHub Discussions announcement posted
+- [ ] Verified on npmjs.com + `npx aspens@latest --version`
+- [ ] README.md updated (if commands/options changed)
+- [ ] Wiki pages updated — new features have docs, existing pages reflect changes (Architecture, Recipes, Roadmap, etc.)
 
 ## Quick reference
 

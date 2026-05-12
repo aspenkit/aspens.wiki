@@ -9,7 +9,7 @@ aspens doc sync . --refresh
 aspens doc sync . --refresh --dry-run  # preview first
 ```
 
-Existing repos should run this once after upgrading to `0.6.0` so generated docs pick up the latest target and path-handling fixes.
+Existing repos should run this once after upgrading to `0.8.0` so generated docs pick up the `triggers:` frontmatter migration and the language-agnostic `code-map.md` format.
 
 ## Create a custom skill
 
